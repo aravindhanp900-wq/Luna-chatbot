@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 84% 3%;
+    --foreground: 210 40% 96%;
+    --card: 222 62% 7%;
+    --card-foreground: 210 40% 96%;
+    --primary: 186 100% 50%;
+    --primary-foreground: 222 84% 4%;
+    --secondary: 217 45% 13%;
+    --secondary-foreground: 210 40% 94%;
+    --muted: 217 38% 14%;
+    --muted-foreground: 215 22% 62%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 74% 52%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 198 70% 22%;
+    --input: 217 45% 15%;
+    --ring: 186 100% 50%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    @apply border-border/50;
+  }
+
+  body {
+    @apply bg-[#030712] text-foreground font-sans overflow-x-hidden;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.12), transparent 45%),
+      radial-gradient(circle at 80% 15%, rgba(0, 240, 255, 0.08), transparent 40%),
+      radial-gradient(circle at 50% 85%, rgba(6, 17, 36, 0.9), #030712 75%);
+  }
+}
+
+/* Futuristic HUD Utilities */
+.hud-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 240, 255, 0.04) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+.hud-glass {
+  background: linear-gradient(145deg, rgba(6, 17, 36, 0.78), rgba(3, 8, 20, 0.88));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(0, 240, 255, 0.12);
+}
+
+.hud-glass-bright {
+  background: linear-gradient(145deg, rgba(8, 25, 52, 0.84), rgba(4, 12, 28, 0.92));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  box-shadow:
+    0 0 28px rgba(0, 240, 255, 0.14),
+    inset 0 0 18px rgba(14, 165, 233, 0.08);
+}
+
+.hud-text-glow {
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
+}
+
+/* Custom thin neon scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(3, 7, 18, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.55);
+}
+
+/* ---------- Light Theme + ChatGPT-Grade Prose & Math Overrides ---------- */
+html.light {
+  color-scheme: light;
+  --background: 210 33% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 199 89% 38%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 30% 94%;
+  --secondary-foreground: 222 47% 15%;
+  --muted: 210 25% 93%;
+  --muted-foreground: 215 16% 42%;
+  --accent: 199 75% 92%;
+  --accent-foreground: 199 89% 25%;
+  --border: 214 24% 86%;
+  --input: 214 24% 86%;
+  --ring: 199 89% 38%;
+}
+
+html.light body {
+  background-color: #f8fafc;
+  color: #0f172a;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(14, 165, 233, 0.08), transparent 42%),
+    radial-gradient(circle at 82% 85%, rgba(2, 132, 199, 0.06), transparent 46%);
+}
+
+html.light .hud-grid-bg {
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(rgba(14, 116, 144, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 116, 144, 0.05) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+html.light .hud-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+
+html.light .hud-glass-bright {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(2, 132, 199, 0.25);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+html.light .hud-text-glow {
+  text-shadow: none;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(2, 132, 199, 0.55);
+}
+
+/* KaTeX & Prose Spacing Polish */
+.jarvis-prose {
+  font-size: 0.945rem;
+  line-height: 1.72;
+}
+
+.jarvis-prose > *:first-child {
+  margin-top: 0;
+}
+
+.jarvis-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.jarvis-prose .katex-display {
+  margin: 0.85rem 0;
+  padding: 0.65rem 0.9rem;
+  overflow-x: auto;
+  border-radius: 0.65rem;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(34, 211, 238, 0.2);
+}
+
+html.light .jarvis-prose .katex-display {
+  background: rgba(241, 245, 249, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}

@@ -1,0 +1,26 @@
+# Environment & Firebase credentials (never commit real secrets)
+.env
+*.env
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+backend/serviceAccountKey.json
+*firebase-adminsdk*.json
+
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/uploads/
+uploads/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
