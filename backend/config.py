@@ -1,4 +1,5 @@
 import os
+import tempfile
 import threading
 from pathlib import Path
 from typing import List, Optional, Tuple
@@ -27,6 +28,17 @@ def _load_env_file(env_path: Path) -> None:
             continue
         key, value = line.split("=", 1)
         os.environ[key.strip()] = value.strip().strip('"').strip("'")
+
+
+def _resolve_upload_dir(raw_dir: str) -> str:
+    """Ensure uploads use a writable temp directory when running on Vercel serverless."""
+    cleaned = raw_dir.strip()
+    if os.getenv("VERCEL"):
+        if not cleaned:
+            return str(Path(tempfile.gettempdir()) / "luna_uploads")
+        p = Path(cleaned)
+        return cleaned if p.is_absolute() else str(Path(tempfile.gettempdir()) / p)
+    return cleaned or str(BASE_DIR / "uploads")
 
 
 class Settings(BaseModel):
@@ -68,9 +80,13 @@ class Settings(BaseModel):
     # CORS
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
 
-    # File Uploads
+    # File Uploads (use writable temp directory on Vercel serverless read-only filesystem)
     MAX_UPLOAD_SIZE_MB: int = 25
-    UPLOAD_DIR: str = str(BASE_DIR / "uploads")
+    UPLOAD_DIR: str = str(
+        Path(tempfile.gettempdir()) / "luna_uploads"
+        if os.getenv("VERCEL")
+        else BASE_DIR / "uploads"
+    )
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -123,12 +139,19 @@ class Settings(BaseModel):
                 "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"
             ),
             MAX_UPLOAD_SIZE_MB=int(os.getenv("MAX_UPLOAD_SIZE_MB", "25")),
-            UPLOAD_DIR=os.getenv("UPLOAD_DIR", str(BASE_DIR / "uploads")),
+            UPLOAD_DIR=_resolve_upload_dir(os.getenv("UPLOAD_DIR", "")),
         )
 
     @property
     def cors_origins_list(self) -> List[str]:
-        return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        origins = [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        for env_key in ("VERCEL_URL", "VERCEL_BRANCH_URL", "VERCEL_PROJECT_PRODUCTION_URL"):
+            host = os.getenv(env_key, "").strip().removeprefix("https://").removeprefix("http://").rstrip("/")
+            if host:
+                origin = f"https://{host}"
+                if origin not in origins:
+                    origins.append(origin)
+        return origins
 
     @property
     def gemini_fallback_list(self) -> List[str]:

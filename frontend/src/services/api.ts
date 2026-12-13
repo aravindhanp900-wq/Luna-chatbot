@@ -50,7 +50,7 @@ export function extractApiErrorMessage(
 
   if (!axiosErr?.response) {
     if (axiosErr?.code === "ERR_NETWORK" || axiosErr?.message === "Network Error") {
-      return "Cannot reach LUNA AI backend at http://127.0.0.1:8000. Ensure FastAPI is running.";
+      return `Cannot reach LUNA AI backend (${API_BASE_URL}). Ensure the API service is running.`;
     }
     return axiosErr?.message || fallback;
   }

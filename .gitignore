@@ -21,6 +21,7 @@ frontend/dist/
 *.tsbuildinfo
 *.log
 
-# OS / Editor
+# OS / Editor / Vercel
+.vercel
 .DS_Store
 Thumbs.db
